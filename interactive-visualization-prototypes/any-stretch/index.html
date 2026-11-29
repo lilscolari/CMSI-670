@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Any Stretch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Any Stretch</h1>
+    <p class="mode-drag-only">
+      Drag across the game to select any stretch of it. Drag the selection to slide it, or pull its edges.
+      Click a player's bar to select the minutes he was on the floor. Click empty space to go back to the whole game.
+    </p>
+    <p class="mode-preset-only">
+      Choose the whole game, a quarter, the last five minutes, or the game's best or worst run to see the
+      box score for that part of the game.
+    </p>
+    <p class="season">Season <span id="season"></span></p>
+  </header>
+
+  <div class="controls">
+    <label>Team <select id="team"></select></label>
+    <label class="game-pick">Game <select id="game"></select></label>
+  </div>
+
+  <div id="periods" class="periods mode-preset-only" role="group" aria-label="Part of the game"></div>
+
+  <p id="readout" class="readout" aria-live="polite">Loading…</p>
+
+  <svg id="game-chart" class="game-chart" role="img" aria-label="Score margin and who was on the floor"></svg>
+
+  <main>
+    <section class="panel">
+      <h2>Box score for this stretch</h2>
+      <p id="no-events" class="callout" hidden>
+        Only minutes and +/- are shown: points, shots and the rest need this team's events file in the
+        data folder (see README.md).
+      </p>
+      <div id="box" class="box"></div>
+    </section>
+
+    <section id="shot-panel" class="panel">
+      <h2>Shots in this stretch</h2>
+      <div id="shot-side" class="toggle">
+        <button type="button" data-side="0"></button>
+        <button type="button" data-side="1"></button>
+      </div>
+      <svg id="shot-chart" class="shot-chart" role="img" aria-label="Shots in the selected stretch"></svg>
+      <p class="note"><i class="dot made"></i> made <i class="dot missed"></i> missed · <span id="shot-caption"></span></p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

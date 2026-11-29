@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draw a Zone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Draw a Zone</h1>
+    <p class="mode-draw-only">
+      Draw any shape on the court to rank NBA players by their shooting in exactly that area.
+      Drag the shape to move it. Click once to pick a single 3-foot square.
+    </p>
+    <p class="mode-preset-only">
+      Choose a zone from the list to rank NBA players by their shooting in that zone.
+    </p>
+    <p class="season">Season <span id="season"></span></p>
+  </header>
+
+  <div class="controls">
+    <label class="mode-preset-only">
+      Zone
+      <select id="zone">
+        <option value="">Choose a zone</option>
+      </select>
+    </label>
+    <label>
+      Rank by
+      <select id="sort">
+        <option value="fgm">Makes</option>
+        <option value="fgPct">Field-goal percentage</option>
+        <option value="pps">Points per shot</option>
+      </select>
+    </label>
+    <label>
+      At least <span id="min-fga-label">25</span> attempts
+      <input id="min-fga" type="range" min="1" max="150" value="25">
+    </label>
+    <button id="clear" type="button">Clear</button>
+  </div>
+
+  <main>
+    <section>
+      <svg id="court" role="img" aria-label="Basketball half court"></svg>
+      <p id="summary" class="summary"></p>
+    </section>
+
+    <section class="board">
+      <h2>Leaderboard</h2>
+      <div class="board-head">
+        <span>#</span><span>Player</span><span>FGM–FGA</span><span>FG%</span><span>Pts/shot</span>
+      </div>
+      <div id="board-rows" class="board-rows"></div>
+      <p id="board-empty" class="note" hidden>No one qualifies. Choose a bigger area or lower the minimum.</p>
+      <p class="note">Hover a player to see his shots in the selected area; click to keep him highlighted.
+        Squares are red where he scores better than the league from that spot and blue where worse.</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

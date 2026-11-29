@@ -1,0 +1,64 @@
+/* Colors used everywhere: red = better than the league, blue = worse, orange = what the user selected. */
+:root {
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #d9d9de;
+  --paper: #ffffff;
+  --panel: #f6f6f8;
+  --hot: #d1495b;
+  --cold: #3d7ab8;
+  --neutral: #e9e9ec;
+  --accent: #e8772e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+header p { margin: 4px 0; color: var(--muted); max-width: 70ch; }
+.season { font-size: 13px; }
+
+/* Show only the instructions and controls for the current version. */
+body.mode-draw .mode-preset-only,
+body.mode-preset .mode-draw-only { display: none; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin: 16px 0; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.controls select, .controls button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.controls button { cursor: pointer; }
+
+main { display: grid; grid-template-columns: minmax(0, 520px) minmax(380px, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+/* The court */
+#court { width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; touch-action: none; user-select: none; }
+body.mode-draw #court { cursor: crosshair; }
+.court-lines { fill: none; stroke: #9a9aa2; stroke-width: 2; }
+.density { fill: #7a7a85; }
+.selected { fill: color-mix(in oklab, var(--accent) 25%, transparent); }
+.shape { fill: color-mix(in oklab, var(--accent) 6%, transparent); stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 5; stroke-linejoin: round; cursor: move; }
+.shape.drawing { stroke-dasharray: none; }
+.summary { font-size: 14px; color: var(--muted); }
+
+/* The leaderboard: rows are absolutely positioned and slide (transition) to their rank. */
+.board { background: var(--panel); border-radius: 12px; padding: 14px; }
+.board-head, .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 72px 56px 76px; gap: 8px; align-items: center; }
+.board-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0 8px 6px; }
+.board-head span:nth-child(n+3), .row > span:nth-child(n+3) { text-align: right; }
+.board-rows { position: relative; transition: height 0.2s; }
+.row {
+  position: absolute; left: 0; right: 0; top: 0; height: 42px; padding: 0 8px;
+  background: var(--paper); border-radius: 8px; font-size: 14px; font-variant-numeric: tabular-nums;
+  cursor: pointer; transition: transform 0.3s ease;
+}
+.row:hover { outline: 1px solid var(--line); }
+.row.pinned { box-shadow: inset 3px 0 0 var(--accent); }
+.rank { color: var(--muted); font-weight: 700; }
+.who { display: flex; flex-direction: column; min-width: 0; }
+.who b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who small { color: var(--muted); font-size: 11px; }
+.lead { font-weight: 700; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+.note { font-size: 13px; color: var(--muted); }

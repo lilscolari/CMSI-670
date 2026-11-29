@@ -1,0 +1,90 @@
+:root {
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #d9d9de;
+  --paper: #ffffff;
+  --panel: #f6f6f8;
+  --hot: #d1495b;
+  --cold: #3d7ab8;
+  --accent: #e8772e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+header p { margin: 4px 0; color: var(--muted); max-width: 75ch; }
+.season { font-size: 13px; }
+.hot { color: var(--hot); }
+.cold { color: var(--cold); }
+
+/* Show only the instructions and controls for the current version. */
+body.mode-drag .mode-preset-only,
+body.mode-preset .mode-drag-only { display: none; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 10px; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.controls select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+
+.periods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.periods button, .toggle button {
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper); cursor: pointer;
+}
+.periods button.on, .toggle button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.readout { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--muted); min-height: 1.5em; }
+.readout b { color: var(--ink); }
+.readout em { font-style: normal; font-weight: 700; margin-left: 4px; }
+
+/* The game chart */
+.game-chart { width: 100%; user-select: none; touch-action: none; }
+.lead-area { fill: color-mix(in oklab, var(--hot) 30%, transparent); }
+.trail-area { fill: color-mix(in oklab, var(--cold) 30%, transparent); }
+.margin-line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.axis { stroke: var(--line); }
+.tick { font-size: 11px; fill: var(--muted); }
+.team-label { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+.row-label { font-size: 11px; fill: #444; }
+.row-rule { stroke: var(--line); opacity: 0.5; }
+.stint { fill: color-mix(in oklab, var(--ink) 55%, transparent); }
+.stint.opponent { fill: color-mix(in oklab, var(--muted) 45%, transparent); }
+.quarter-line { stroke: var(--line); stroke-dasharray: 3 3; }
+.dim { fill: var(--paper); opacity: 0.6; }
+.window-tint { fill: color-mix(in oklab, var(--accent) 14%, transparent); }
+.edge { stroke: var(--accent); stroke-width: 2; }
+.handle { fill: var(--accent); }
+.hover-line { stroke: var(--muted); stroke-dasharray: 2 3; }
+.hover-text { font-size: 11px; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+
+main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; margin-top: 14px; align-items: start; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border-radius: 12px; padding: 14px; min-width: 0; }
+.callout { font-size: 13px; padding: 8px 10px; border-radius: 8px; background: color-mix(in oklab, var(--accent) 12%, white); }
+
+/* Box score tables. --team is each table's team color, set by renderBox(). */
+.box-table { margin-bottom: 14px; overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); }
+.box-table table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.box-table th { padding: 5px 7px; text-align: left; background: var(--team); color: #fff; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.box-table td { padding: 5px 7px; border-top: 1px solid var(--line); white-space: nowrap; }
+.box-table th:not(:first-child), .box-table td:not(:first-child) { text-align: right; }
+.box-table tbody tr:nth-child(even) { background: color-mix(in oklab, var(--team) 15%, var(--paper)); }
+.box-table tbody tr.on { outline: 2px solid var(--ink); outline-offset: -2px; }
+.box-table tr.total td { font-weight: 700; }
+.sort { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
+.sort.on { text-decoration: underline; text-underline-offset: 3px; }
+.name { font: inherit; color: var(--ink); background: none; border: none; padding: 0; cursor: pointer; text-align: left; }
+.name:hover { color: var(--accent); }
+
+/* Shot chart */
+.toggle { display: flex; gap: 6px; margin-bottom: 6px; }
+.shot-chart { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+.court-lines { fill: none; stroke: #9a9aa2; stroke-width: 2; }
+.made { fill: var(--accent); }
+.missed { fill: none; stroke: var(--muted); stroke-width: 2; }
+.note { font-size: 13px; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+.dot.made { background: var(--accent); }
+.dot.missed { border: 2px solid var(--muted); }
