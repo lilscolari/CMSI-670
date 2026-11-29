@@ -11,6 +11,10 @@ My main project: two basketball statistics prototypes for a study comparing dire
 
 [View the prototypes](interactive-visualization-prototypes/README.md)
 
+Try them live:
+- [Draw a Zone](https://lilscolari.github.io/CMSI-670/interactive-visualization-prototypes/draw-a-zone/) ([preset version](https://lilscolari.github.io/CMSI-670/interactive-visualization-prototypes/draw-a-zone/?mode=preset))
+- [Any Stretch](https://lilscolari.github.io/CMSI-670/interactive-visualization-prototypes/any-stretch/) ([preset version](https://lilscolari.github.io/CMSI-670/interactive-visualization-prototypes/any-stretch/?mode=preset))
+
 ## Project Motivation
 
 Why this project, and what the study sets out to test:
