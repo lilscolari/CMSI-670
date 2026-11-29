@@ -1,8 +1,7 @@
 # Basketball interaction prototypes
 
 Two basketball statistics prototypes for a study of direct manipulation versus preset filters.
-Each folder is self-contained: it can be uploaded to its own GitHub repository and served with
-GitHub Pages as is, with no build step and no libraries.
+Each folder is self-contained.
 
 | Folder | What it does | Direct manipulation | Preset filters (baseline) |
 | --- | --- | --- | --- |
